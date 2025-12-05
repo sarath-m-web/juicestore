@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dual Header Electrical Juicer – Order Now</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --orange: #ff7a00;
+      --orange-dark: #e56700;
+      --bg: #fffaf4;
+      --text: #222;
+      --muted: #666;
+      --border: #f2e1ce;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:"Poppins",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a { text-decoration:none; color:inherit; }
+
+    /* HEADER */
+    header {
+      position:sticky; top:0; z-index:20;
+      background:#fff;
+      box-shadow:0 2px 12px rgba(0,0,0,.05);
+    }
+    .nav {
+      max-width:1150px;
+      margin:0 auto;
+      padding:12px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .logo {
+      font-weight:700;
+      font-size:1.4rem;
+      color:var(--orange);
+    }
+    .nav-links {
+      display:flex;
+      gap:14px;
+      font-size:.9rem;
+    }
+    .nav-links a {
+      padding:6px 12px;
+      border-radius:999px;
+      transition:.15s;
+    }
+    .nav-links a:hover {
+      background:var(--orange);
+      color:#fff;
+    }
+    .cart-badge {
+      background:var(--orange);
+      color:#fff;
+      border-radius:999px;
+      padding:2px 8px;
+      font-size:.75rem;
+      margin-left:4px;
+    }
+
+    /* LAYOUT */
+    main {
+      max-width:1150px;
+      margin:0 auto 40px;
+      padding:20px 16px 40px;
+    }
+
+    /* HERO */
+    .hero {
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+      gap:32px;
+      align-items:center;
+      margin-top:18px;
+    }
+    .badge {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      background:#fff;
+      border-radius:999px;
+      padding:4px 10px;
+      font-size:.75rem;
+      border:1px solid var(--border);
+      margin-bottom:10px;
+    }
+    .hero-title {
+      font-size:2.2rem;
+      font-weight:700;
+      color:var(--orange);
+      margin-bottom:8px;
+    }
+    .hero-sub {
+      font-size:.98rem;
+      color:var(--muted);
+      margin-bottom:12px;
+    }
+    .price-row {
+      display:flex;
+      align-items:baseline;
+      gap:8px;
+      margin:12px 0 18px;
+    }
+    .price {
+      font-size:1.8rem;
+      font-weight:700;
+    }
+    .old-price {
+      text-decoration:line-through;
+      color:#999;
+      font-size:.95rem;
+    }
+    .save-badge {
+      font-size:.8rem;
+      padding:3px 8px;
+      border-radius:999px;
+      background:#ffe6c6;
+      color:var(--orange-dark);
+      font-weight:600;
+    }
+    .hero-cta {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .btn-primary {
+      padding:10px 18px;
+      border-radius:999px;
+      border:none;
+      background:linear-gradient(135deg,var(--orange),var(--orange-dark));
+      color:#fff;
+      font-weight:600;
+      font-size:.9rem;
+      cursor:pointer;
+      box-shadow:0 8px 18px rgba(255,122,0,.35);
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      transition:.15s;
+    }
+    .btn-primary:hover {
+      transform:translateY(-1px);
+      box-shadow:0 12px 24px rgba(255,122,0,.4);
+    }
+    .btn-ghost {
+      padding:10px 16px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-size:.9rem;
+      cursor:pointer;
+      transition:.15s;
+    }
+    .btn-ghost:hover {
+      border-color:var(--orange);
+      color:var(--orange-dark);
+      background:#fff7ed;
+    }
+    .hero-meta {
+      font-size:.8rem;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    /* GALLERY */
+    .gallery {
+      background:#fff;
+      border-radius:18px;
+      padding:14px;
+      box-shadow:0 12px 28px rgba(0,0,0,.06);
+    }
+    .gallery-main {
+      width:100%;
+      border-radius:14px;
+      overflow:hidden;
+      margin-bottom:10px;
+    }
+    .gallery-main img {
+      width:100%;
+      display:block;
+    }
+    .thumb-row {
+      display:flex;
+      gap:8px;
+      overflow-x:auto;
+    }
+    .thumb {
+      width:70px;
+      height:70px;
+      border-radius:10px;
+      overflow:hidden;
+      border:2px solid transparent;
+      cursor:pointer;
+      flex:0 0 auto;
+    }
+    .thumb img {
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .thumb.active {
+      border-color:var(--orange);
+    }
+
+    /* SECTION WRAPPER */
+    section {
+      margin-top:40px;
+    }
+    h2.section-title {
+      font-size:1.4rem;
+      margin-bottom:10px;
+      color:var(--orange-dark);
+    }
+    .section-sub {
+      font-size:.9rem;
+      color:var(--muted);
+      margin-bottom:14px;
+    }
+
+    /* FEATURES GRID */
+    .feature-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:14px;
+    }
+    .card {
+      background:#fff;
+      border-radius:14px;
+      padding:12px 14px;
+      border:1px solid var(--border);
+      font-size:.88rem;
+    }
+    .card-title {
+      font-weight:600;
+      margin-bottom:4px;
+    }
+
+    /* REVIEWS */
+    .review-list {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:14px;
+    }
+    .stars {
+      color:#ffb400;
+      font-size:.85rem;
+      margin-bottom:4px;
+    }
+    .reviewer {
+      font-size:.8rem;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    /* SPEC TABLE */
+    .spec-table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:.88rem;
+      background:#fff;
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid var(--border);
+    }
+    .spec-table tr:nth-child(even) { background:#fff8ef; }
+    .spec-table td {
+      padding:10px 12px;
+      border-bottom:1px solid var(--border);
+    }
+    .spec-table td:first-child {
+      width:35%;
+      font-weight:600;
+    }
+
+    /* COD FORM */
+    .cod-wrapper {
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+      gap:22px;
+      align-items:flex-start;
+    }
+    form {
+      background:#fff;
+      border-radius:16px;
+      padding:16px 14px;
+      border:1px solid var(--border);
+      font-size:.9rem;
+    }
+    .form-row {
+      display:flex;
+      gap:10px;
+    }
+    .form-row > div { flex:1; }
+    label {
+      display:block;
+      font-size:.8rem;
+      margin-bottom:4px;
+      color:var(--muted);
+    }
+    input, textarea, select {
+      width:100%;
+      padding:8px 9px;
+      border-radius:8px;
+      border:1px solid #e3d5c7;
+      font-family:inherit;
+      font-size:.9rem;
+      outline:none;
+      transition:border-color .15s, box-shadow .15s;
+      background:#fffdf9;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color:var(--orange);
+      box-shadow:0 0 0 2px #ffe3c4;
+      background:#fff;
+    }
+    textarea { resize:vertical; min-height:70px; }
+
+    .note {
+      font-size:.78rem;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background:#fff;
+      border-radius:14px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      margin-bottom:8px;
+      font-size:.9rem;
+    }
+    .faq-q {
+      font-weight:600;
+      margin-bottom:4px;
+    }
+
+    /* TOAST */
+    .toast {
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      background:#111;
+      color:#fff;
+      padding:8px 18px;
+      border-radius:999px;
+      font-size:.82rem;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .2s, transform .2s;
+      z-index:40;
+    }
+    .toast.show {
+      opacity:1;
+      transform:translate(-50%, 0);
+    }
+
+    /* FLOATING WA BUTTON */
+    .wa-float {
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      width:54px; height:54px;
+      border-radius:50%;
+      background:#25d366;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-size:28px;
+      box-shadow:0 10px 22px rgba(0,0,0,.25);
+      z-index:30;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width:900px) {
+      .hero { grid-template-columns:1fr; }
+      .cod-wrapper { grid-template-columns:1fr; }
+    }
+    @media (max-width:650px) {
+      .nav-links { display:none; }
+      .hero-title { font-size:1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Juicer Store</div>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#cod">Cash on Delivery</a>
+      <span>Cart<span class="cart-badge" id="cartCount">0</span></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO + GALLERY -->
+  <section class="hero">
+    <div>
+      <div class="badge">
+        <span>🆕 New Launch</span> <span>Dual Header Electrical Juicer</span>
+      </div>
+      <h1 class="hero-title">Fresh Juice in Seconds – Double Speed, Double Output</h1>
+      <p class="hero-sub">
+        Cut and squeeze in just one operation. The Dual Header Electrical Juicer makes
+        it easy to enjoy fresh orange, lemon, lime and grapefruit juice at home.
+      </p>
+
+      <div class="price-row">
+        <span class="price">₹1499</span>
+        <span class="old-price">₹2499</span>
+        <span class="save-badge">Limited-time launch offer</span>
+      </div>
+
+      <div class="hero-cta">
+        <button class="btn-primary" id="btnAddCart">🛒 Add to Cart</button>
+        <a class="btn-primary"
+           href="https://wa.me/919207382533?text=Hi%2C%20I%20want%20to%20order%20the%20Dual%20Header%20Electrical%20Juicer%20for%20%E2%82%B91499."
+           target="_blank">
+          💬 Order on WhatsApp
+        </a>
+        <button class="btn-ghost" onclick="document.getElementById('cod').scrollIntoView({behavior:'smooth'})">
+          Cash on Delivery Form
+        </button>
+      </div>
+
+      <p class="hero-meta">
+        ✅ Direct factory rate • ✅ Fast shipping • ✅ Support on WhatsApp: 9207382533
+      </p>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-main">
+        <!-- main image -->
+        <img id="mainImage" src="juicer-main.jpg" alt="Dual Header Electrical Juicer main image" />
+      </div>
+      <div class="thumb-row" id="thumbRow">
+        <div class="thumb active"><img src="juicer-main.jpg" alt=""></div>
+        <div class="thumb"><img src="juicer-1.jpg" alt=""></div>
+        <div class="thumb"><img src="juicer-2.jpg" alt=""></div>
+        <div class="thumb"><img src="juicer-3.jpg" alt=""></div>
+        <div class="thumb"><img src="juicer-4.jpg" alt=""></div>
+        <div class="thumb"><img src="juicer-5.jpg" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <h2 class="section-title">Why you’ll love this juicer</h2>
+    <p class="section-sub">Inspired by professional citrus machines, designed for your home kitchen.</p>
+
+    <div class="feature-grid">
+      <div class="card">
+        <div class="card-title">🌀 Spiral extrusion juicing</div>
+        <p>Retains more nutrients and reduces oxidation compared to normal blade juicers.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">⚡ Dual header – double output</div>
+        <p>Juice two halves at the same time. Perfect for busy mornings and families.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🍊 Perfect for all citrus</div>
+        <p>Oranges, lemons, grapefruits, limes and more – just cut, place and press.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🧼 Easy to clean</div>
+        <p>Detachable parts make it quick to wash. No complicated blades or filters.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🔇 Quiet, powerful motor</div>
+        <p>Smooth operation with stable base – no shaking on your countertop.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🎁 Stylish, compact design</div>
+        <p>Looks premium on your kitchen counter and doesn’t take much space.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIFICATIONS -->
+  <section>
+    <h2 class="section-title">Product details & specifications</h2>
+    <table class="spec-table">
+      <tr><td>Product name</td><td>Dual Header Electrical Juicer</td></tr>
+      <tr><td>Model</td><td>SunShine D-8117 series</td></tr>
+      <tr><td>Suitable for</td><td>Oranges, lemons, limes, grapefruits and other citrus fruits</td></tr>
+      <tr><td>Operation</td><td>Cut & press once – automatic squeezing from both sides</td></tr>
+      <tr><td>Cleaning</td><td>Fully detachable juice tray, reamers and lid</td></tr>
+      <tr><td>Colour options</td><td>Black, white, pastel violet, mint</td></tr>
+      <tr><td>Power</td><td>Electric motor (household use)</td></tr>
+      <tr><td>Best for</td><td>Daily fresh juice, parties, cafés, gym diets, kids’ tiffins</td></tr>
+    </table>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <h2 class="section-title">Customer reviews</h2>
+    <p class="section-sub">Real style, real performance – see what buyers are saying.</p>
+
+    <div class="review-list">
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <div class="card-title">“Very fast juicing”</div>
+        <p>Earlier I was using a hand juicer, now this finishes in less than half the time.
+           Cleaning is also easy. Great for orange juice lovers.</p>
+        <div class="reviewer">– Priya, Pune</div>
+      </div>
+
+      <div class="card">
+        <div class="stars">★★★★☆</div>
+        <div class="card-title">“Perfect for family”</div>
+        <p>We make juice for 4 people every morning. Dual header saves a lot of time.
+           Motor is smooth and not very noisy.</p>
+        <div class="reviewer">– Manoj, Bangalore</div>
+      </div>
+
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <div class="card-title">“Looks premium on counter”</div>
+        <p>Design is stylish, build quality is solid. I ordered via WhatsApp and delivery
+           was quick.</p>
+        <div class="reviewer">– Ayesha, Kochi</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASH ON DELIVERY FORM -->
+  <section id="cod">
+    <h2 class="section-title">Cash on Delivery order form</h2>
+    <p class="section-sub">Fill the details below. When you submit, we’ll open WhatsApp with your order message ready to send.</p>
+
+    <div class="cod-wrapper">
+      <form id="codForm">
+        <div class="form-row">
+          <div>
+            <label for="name">Full name</label>
+            <input id="name" required />
+          </div>
+          <div>
+            <label for="phone">Mobile number</label>
+            <input id="phone" required />
+          </div>
+        </div>
+
+        <label for="address" style="margin-top:10px;">Full address</label>
+        <textarea id="address" placeholder="House / Flat, Street, Area" required></textarea>
+
+        <div class="form-row" style="margin-top:10px;">
+          <div>
+            <label for="city">City</label>
+            <input id="city" required />
+          </div>
+          <div>
+            <label for="pincode">Pincode</label>
+            <input id="pincode" required />
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:10px;">
+          <div>
+            <label for="qty">Quantity</label>
+            <input id="qty" type="number" min="1" value="1" required />
+          </div>
+          <div>
+            <label for="payment">Payment mode</label>
+            <select id="payment">
+              <option value="Cash on Delivery" selected>Cash on Delivery</option>
+              <option value="Online Prepaid">Online Prepaid</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="notes" style="margin-top:10px;">Notes (optional)</label>
+        <textarea id="notes" placeholder="Landmark, preferred delivery time etc."></textarea>
+
+        <button type="submit" class="btn-primary" style="margin-top:12px; width:100%;">
+          📩 Send order on WhatsApp
+        </button>
+        <p class="note">After you tap the button, WhatsApp will open. Please press <b>Send</b> there to confirm your order with us.</p>
+      </form>
+
+      <div>
+        <div class="card">
+          <div class="card-title">How ordering works</div>
+          <p>1. Fill your details and tap “Send order on WhatsApp”.<br/>
+             2. WhatsApp opens with your order summary typed for you.<br/>
+             3. You just press <b>Send</b> – our team confirms and shares delivery time.</p>
+        </div>
+        <div class="card" style="margin-top:10px;">
+          <div class="card-title">Need help?</div>
+          <p>Message us directly on WhatsApp at <b>+91 9207382533</b> for any questions about the juicer or delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2 class="section-title">Frequently asked questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">Is there any warranty?</div>
+      <div>Yes, basic seller warranty against manufacturing defects. If there is any issue,
+        contact us on WhatsApp with a video.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I use it for non-citrus fruits?</div>
+      <div>It is optimised for citrus fruits (orange, lemon, lime, grapefruit). For other fruits
+        like apple or carrot, use a separate juicer.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How long does delivery take?</div>
+      <div>Usually 3–7 working days depending on your pincode. We share tracking details on WhatsApp.</div>
+    </div>
+  </section>
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Added to cart</div>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a class="wa-float"
+   href="https://wa.me/919207382533?text=Hi%2C%20I%20am%20interested%20in%20the%20Dual%20Header%20Electrical%20Juicer."
+   target="_blank">
+  💬
+</a>
+
+<script>
+  // IMAGE GALLERY
+  const mainImage = document.getElementById("mainImage");
+  const thumbs = document.querySelectorAll(".thumb");
+  thumbs.forEach((thumb) => {
+    thumb.addEventListener("click", () => {
+      thumbs.forEach(t => t.classList.remove("active"));
+      thumb.classList.add("active");
+      const img = thumb.querySelector("img");
+      mainImage.src = img.src;
+      mainImage.alt = img.alt || "Juicer image";
+    });
+  });
+
+  // CART + TOAST
+  const cartCountEl = document.getElementById("cartCount");
+  const btnAddCart = document.getElementById("btnAddCart");
+  const toast = document.getElementById("toast");
+  let cartCount = 0;
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+
+  btnAddCart.addEventListener("click", () => {
+    cartCount++;
+    cartCountEl.textContent = cartCount;
+    showToast("Dual Header Electrical Juicer added to cart");
+  });
+
+  // CASH ON DELIVERY FORM -> WHATSAPP
+  const codForm = document.getElementById("codForm");
+  codForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const city = document.getElementById("city").value.trim();
+    const pincode = document.getElementById("pincode").value.trim();
+    const qty = document.getElementById("qty").value.trim() || "1";
+    const payment = document.getElementById("payment").value;
+    const notes = document.getElementById("notes").value.trim();
+
+    const msg =
+`Hi, I want to place an order for:
+
+Product: Dual Header Electrical Juicer
+Price: ₹1499
+Quantity: ${qty}
+
+Name: ${name}
+Mobile: ${phone}
+Address: ${address}
+City: ${city}
+Pincode: ${pincode}
+Payment mode: ${payment}
+Additional notes: ${notes || "N/A"}`;
+
+    const url = "https://wa.me/919207382533?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank");
+  });
+</script>
+</body>
+</html>
+
